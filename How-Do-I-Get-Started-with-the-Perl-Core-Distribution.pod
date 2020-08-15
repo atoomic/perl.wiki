@@ -113,7 +113,7 @@ local F<git> repositories.  For example:
 Change to that directory and clone the repository:
 
     $ cd gitwork
-    $ git clone git@github.com:username/perl5.git perl
+    $ git clone git@github.com:<insert-your-github-username>/perl5.git perl
 
 A subdirectory called F<perl> will be created and the Perl 5 codebase will be
 downloaded into that directory.  This will take a few minutes.  When complete,
@@ -176,7 +176,7 @@ request from that repository to the main Perl 5 repository.
 
 =back
 
-=head3 L<atoomic's Perl 7 repository on GitHub|https://github.com/Perl/perl5>
+=head3 L<atoomic's Perl 7 repository on GitHub|https://github.com/atoomic/perl>
 
 While Perl 7 development will eventually move in to the main Perl repository,
 it is currently being done in a L<repository run by Nicolas
@@ -189,7 +189,7 @@ calling it F<perl> as that is presumably what your local checkout of the main
 Perl 5 repository is called.  Instead, call it something like F<perl7> or
 F<perl-atoomic>:
 
-    $ git@github.com:jkeenan/perl.git perl-atoomic
+    $ git@github.com:<insert-your-github-username>/perl.git perl-atoomic
 
 If you then move into that checkout ...
 
@@ -229,7 +229,7 @@ an issue in our issue tracker for each of those objectives.  For example,
 
 ... and so forth.  The procedures for working on a any objective are described
 in this
-L<gist|https://gist.github.com/jkeenan/00b7fd72c1f71ad25b223eb210862a72>.
+L<wiki document|https://github.com/atoomic/perl/wiki/Guidelines-for-Working-on-the-'alpha'-Branch>.
 What's important for now is to recognized that, since we only officially work on one
 objective at a time, we merge all our commits into the "objective" or
 "working" branch, test that branch, merge it into F<alpha> only when it's
