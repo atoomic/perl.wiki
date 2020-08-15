@@ -73,15 +73,54 @@ like this:
 
     origin  git@github.com:username/perl5.git (fetch)
     origin  git@github.com:username/perl5.git (push)
-    upstream	git@github.com:Perl/perl5.git (fetch)
-    upstream	git@github.com:Perl/perl5.git (push)
 
 =item 2 Perl 7
 
     origin	git@github.com:username/perl.git (fetch)
     origin	git@github.com:username/perl.git (push)
+
+=back
+
+When you get to the point of submitting pull requests for Perl 7, you will
+find it useful to have B<two> "remotes" on github.com:
+
+=over 4
+
+=item 1 remote C<origin>
+
+This is the remote which you established automatically by cloning your Perl 5
+and Perl 7 repositories from your github.com site to your local machine.
+Until such time as you get commit privileges to the L<Perl 7
+repository|https://github.com/atoomic/perl>, this is the remote (a) to which you
+will push commits (via C<git commit>) and from which you will file pull
+requests.
+
+=item 2 remote C<upstream>
+
+From time to time you will want to refresh your local checkout of the Perl 7
+codebase with the changes that developers have uploaded.  To do this you will
+need to establish the (quasi-)official Perl 7 repository as a second remote
+which we will conventionally name C<upstream>.  That can be done with the
+following command in your C<perl-atoomic> checkout of Perl 7:
+
+    $ git remote add upstream git@github.com:atoomic/perl.git
+
+Now, in your C<perl-atoomic> directory, when you say:
+
+    $ git remote --verbose
+
+... you should see something like this:
+
+    origin	git@github.com:username/perl.git (fetch)
+    origin	git@github.com:username/perl.git (push)
     upstream	git@github.com:atoomic/perl.git (fetch)
     upstream	git@github.com:atoomic/perl.git (push)
+
+(You could similarly add an C<upstream> remote to your Perl 5 checkout, but
+that would only be useful if you were working on that codebase.)
+
+We will discuss how to refresh your local checkout with changes from
+C<upstream> further below.
 
 =back
 
@@ -98,13 +137,13 @@ So in your checkout of Perl 5, you should probably do a checkout of that
 branch and (unless, you want to work on Perl 5 C<blead>) leave it there as a
 baseline point of reference.
 
-    git checkout -b jkeenan/v5.32.0 upstream/jkeenan/v5.32.0
+    $ git checkout -b jkeenan/v5.32.0 origin/jkeenan/v5.32.0
 
 In your Perl 7 repository, you should checkout whatever is the B<working
 branch> (sometimes referred to as the B<objective branch> at the present
 time).  As of Aug 14 2020, that would be:
 
-    git checkout -b alpha-dev-02-strict upstream/alpha-dev-02-strict 
+    $ git checkout -b alpha-dev-02-strict origin/alpha-dev-02-strict
 
 You may wish to write a small shell script to make a rapid comparison between
 the same file in the two different repositories.  Something like this:
@@ -120,7 +159,7 @@ the same file in the two different repositories.  Something like this:
     fi
 
     # for suitably defined directories for your two checkouts
-    # 
+
     diff -w "$GIT_WORKDIR/perl/$TESTFILE" \
         "$GIT_WORKDIR/perl-atoomic/$TESTFILE"
 
@@ -197,7 +236,7 @@ test at a time.
 
 Occasionally, a test file expects to be run in Perl's C<taint> mode.
 
-    $ ./perl -Ilib t/op/utftaint.t 
+    $ ./perl -Ilib t/op/utftaint.t
     "-T" is on the #! line, it must also be used on the command line at t/op/utftaint.t line 1.
 
 The file will have to be called with a C<-T> switch on the command-line.
@@ -227,7 +266,7 @@ a relative path to the test files starting from the F<t/> subdirectory.  Example
 =item * Single file run through the harness
 
     $ cd t; ./perl harness op/utftaint.t; cd -
-    op/utftaint.t .. ok     
+    op/utftaint.t .. ok
     All tests successful.
     Files=1, Tests=89,  ...
     Result: PASS
@@ -254,15 +293,15 @@ this file.
 =item * Multiple files, specified via shell expansion, run through the harness
 
     $ cd t; ./perl harness op/*taint.t; cd -
-    op/utftaint.t .. ok                                                     
-    op/taint.t ..... ok         
+    op/utftaint.t .. ok
+    op/taint.t ..... ok
     All tests successful.
     Files=2, Tests=1141, ...
     Result: PASS
 
     $ cd t; TEST_JOBS=1 ./perl harness ../ext/File-Find/t/*.t; cd -
-    ../ext/File-Find/t/find.t ... ok       
-    ../ext/File-Find/t/taint.t .. ok     
+    ../ext/File-Find/t/find.t ... ok
+    ../ext/File-Find/t/taint.t .. ok
     All tests successful.
     Files=2, Tests=283, ...
     Result: PASS
@@ -275,7 +314,7 @@ this file.
     Global symbol "$aI" requires explicit package name (did you forget to declare "my $aI"?) at ../lib/overload.t line 343.
     Execution of ../lib/overload.t aborted due to compilation errors.
     ../lib/overload.t .. Dubious, test returned 2 (wstat 512, 0x200)
-    No subtests run 
+    No subtests run
 
     Test Summary Report
     -------------------
