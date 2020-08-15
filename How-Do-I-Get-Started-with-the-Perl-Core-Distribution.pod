@@ -77,7 +77,7 @@ branch|https://github.com/Perl/perl5/tree/core-p7> holds code attempting to
 implement the L<vision for Perl
 7|https://www.nntp.perl.org/group/perl.perl5.porters/2020/06/msg257565.html>
 recently articulated by pumpking Sawyer X.  The branch was initiated by
-Nicolas Rochelemagne (F<atoomic> on L<irc.perl.org#p5p> and F<@atoomic> on
+Nicolas Rochelemagne (F<atoomic> on C<irc.perl.org #p5p> and F<@atoomic> on
 GitHub).  Working on this B<experimental> branch will give us valuable
 insights into how Perl might move forward, regardless of whether specific
 details of Sawyer's vision are implemented or not.
