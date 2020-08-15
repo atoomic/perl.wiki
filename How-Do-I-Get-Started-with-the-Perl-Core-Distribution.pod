@@ -69,6 +69,11 @@ absolutely essential.
 SSH keys.  If you already have a GitHub account, you should have these
 already.
 
+=item *
+
+IRC client.  On C<irc.perl.org> we have created the C<#p7-dev> channel and now
+have a commit bot running there.
+
 =back
 
 
