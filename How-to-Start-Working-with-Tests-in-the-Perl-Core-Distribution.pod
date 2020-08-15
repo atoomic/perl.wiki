@@ -13,7 +13,7 @@ You should already have read these two documents:
 
 =item 1
 
-L<How Do I Get Started with the Perl Core Distribution?|https://github.com/atoomic/perl/wiki/How-Do-I-Get-Started-with-the-Perl-Core-Distribution%3F>
+L<How Do I Get Started with the Perl Core Distribution?|https://github.com/atoomic/perl/wiki/How-Do-I-Get-Started-with-the-Perl-Core-Distribution>
 
 =item 2
 
