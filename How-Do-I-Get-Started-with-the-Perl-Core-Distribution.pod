@@ -232,7 +232,7 @@ an issue in our issue tracker for each of those objectives.  For example,
 
 =back
 
-... and so forth.  The procedures for working on a any objective are described
+... and so forth.  The procedures for working on any objective are described
 in this
 L<wiki document|https://github.com/atoomic/perl/wiki/Guidelines-for-Working-on-the-'alpha'-Branch>.
 What's important for now is to recognized that, since we only officially work on one
