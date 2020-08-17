@@ -26,8 +26,8 @@ long.
 
 Contributors to this project will submit pull requests from either (a) other
 branches in this repository, assuming they have commit access; or (b) their
-own github forks of this repository.  I<Cet. par.,> all development in this
-project should be carried on first in branches.
+own github forks of this repository.  All development in this project should
+be carried on first in branches.
 
 =head2 Branch objectives and order of battle
 
