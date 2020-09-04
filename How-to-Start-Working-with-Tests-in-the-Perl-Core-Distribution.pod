@@ -60,6 +60,37 @@ target of our work.
 
 =back
 
+=head3 Contributor Name and Email Address
+
+In the course of your work in either of these repositories you may occasion to
+create patches or submit pull requests.  Acceptance of either patches or pull
+requests entitles you to be listed in the F<AUTHORS> file in the Perl core
+distribution.  For that listing, we need valid entries for C<[name]> and
+C<[email]> in the C<[user]> entry in your F<~/.gitconfig> file or in the
+F<.gitconfig> file in your checkout directory.
+
+The C<name> should be your real name or your professional name.  Unless there
+is a reason why your contributions to Perl should be secret, we discourage use
+of IRC nicks, GitHub or Twitter '@s', and so forth.
+
+The C<email> address should be one at which the managers of the Perl core
+distribution can reach you.  For spam reduction or other reasons, you may wish
+to create a free email account which you only use for the purpose of making
+contributions to the Perl core distribution, but that is up to you.
+
+Example of F<.gitconfig>:
+
+    [user]
+    	email = some_perl_contributor@yahoo.com
+    	name = Some Perl User
+    [core]
+    	editor = vi
+    [push]
+    	default = simple
+
+... where C<email>, C<name>, C<editor> and C<default> are preceded by
+hard-tabs.
+
 =head3 Git Remotes
 
 Assuming that you have forked each source repository to your own github
